@@ -119,7 +119,7 @@ impl CompileMetrics {
             report.push_str("|------------|-------|\n");
 
             let mut sorted_errors: Vec<_> = self.error_counts.iter().collect();
-            sorted_errors.sort_by(|a, b| b.1.cmp(a.1));
+            sorted_errors.sort_by_key(|a| std::cmp::Reverse(*a.1));
 
             for (code, count) in sorted_errors {
                 report.push_str(&format!("| {} | {} |\n", code, count));
