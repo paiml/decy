@@ -22,3 +22,19 @@ jobs:
       test_args: --workspace
     secrets: inherit
 
+  # Top-level gate: the main ruleset requires a check named exactly "gate".
+  # The reusable workflow only produces "ci / gate".
+  gate:
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","gate-light"]') }}
+    timeout-minutes: 21
+    needs: [ci]
+    if: always()
+    steps:
+      - name: Check required jobs
+        run: |
+          if [ "${{ needs.ci.result }}" != "success" ]; then
+            echo "ci failed: ${{ needs.ci.result }}"
+            exit 1
+          fi
+          echo "All required jobs passed"
+
