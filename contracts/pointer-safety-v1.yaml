@@ -1,0 +1,38 @@
+metadata:
+  version: 1.0.0
+  kind: pattern
+  description: Core C-to-Rust pointer safety contract for Decy transpiler
+  references:
+  - 'ISO/IEC 9899:2011 (C11) §6.5.3.2 Address and indirection operators'
+  - 'Rustonomicon: References and Raw Pointers'
+  enforcement_level: standard
+equations:
+  pointer_transpilation:
+    formula: 'forall f(T* p): transpile(f) is deterministic and keeps the function name and the pointer read'
+    domain: C functions accepting pointer parameters
+    codomain: Deterministic Rust text with preserved function names (not checked to compile)
+    invariants:
+    - Function name is preserved verbatim in emitted Rust
+    - Transpilation of identical C input is deterministic
+    preconditions:
+    - 'input.len() > 0'
+    - Input is valid C syntax parseable by decy-parser
+    postconditions:
+    - 'result.len() > 0'
+    - Output contains matching Rust fn declaration
+proof_obligations:
+- type: invariant
+  property: Pointer parameter transpilation preserves function identity, the read and determinism
+falsification_tests:
+- id: FALSIFY-PTR-001
+  rule: Pointer parameter transpilation keeps the fn and its read
+  prediction: 'int read_val(const int* p) with a null guard transpiles deterministically to fn read_val containing return *p'
+  test: crates/decy-core/tests/contract_obligations.rs::falsify_ptr_001_pointer_param_deterministic
+  if_fails: Transpilation panicked, dropped the function name or the read, or became non-deterministic
+qa_gate:
+  id: F-PTR-001
+  name: pointer-safety-v1 Contract
+  description: Core C-to-Rust pointer safety quality gate
+  checks:
+  - validation
+  - falsification

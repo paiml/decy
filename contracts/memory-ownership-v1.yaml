@@ -1,0 +1,38 @@
+metadata:
+  version: 1.0.0
+  kind: pattern
+  description: Core C-to-Rust memory ownership contract for Decy transpiler
+  references:
+  - 'The Rust Programming Language §4 Understanding Ownership'
+  - 'ISO/IEC 9899:2011 (C11) §7.22.3 Memory management functions'
+  enforcement_level: standard
+equations:
+  ownership_transpilation:
+    formula: 'forall f with one malloc/free pair: transpile(f) is deterministic and releases the value once without calling free()'
+    domain: C functions allocating and releasing one heap value
+    codomain: Deterministic Rust text for the translated function (not checked to compile)
+    invariants:
+    - Transpilation succeeds without panicking on valid C allocation patterns
+    - Repeated transpilation of identical C input yields identical Rust output
+    preconditions:
+    - 'input.len() > 0'
+    - Input is valid C syntax parseable by decy-parser
+    postconditions:
+    - 'result.len() > 0'
+    - The translated function releases with one drop() and does not call free()
+proof_obligations:
+- type: invariant
+  property: Memory ownership transpilation is deterministic and replaces free() with one drop()
+falsification_tests:
+- id: FALSIFY-OWN-001
+  rule: A malloc/free pair becomes a single drop
+  prediction: 'a function that mallocs, uses and frees p emits one drop(p) and no free( call'
+  test: crates/decy-core/tests/contract_obligations.rs::falsify_own_001_ownership_deterministic
+  if_fails: free() survived, the release was lost or doubled, or output became non-deterministic
+qa_gate:
+  id: F-OWN-001
+  name: memory-ownership-v1 Contract
+  description: Core C-to-Rust memory ownership quality gate
+  checks:
+  - validation
+  - falsification
