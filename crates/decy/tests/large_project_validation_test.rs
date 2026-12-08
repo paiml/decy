@@ -207,8 +207,8 @@ fn test_real_world_validation_suite() {
     // Summary statistics
     let total_files = results.len();
     let success_rate = (success_count as f64 / total_files as f64) * 100.0;
-    let avg_time_ms = if success_count > 0 { total_time_ms / success_count as u128 } else { 0 };
-    let avg_loc = if success_count > 0 { total_loc / success_count } else { 0 };
+    let avg_time_ms = total_time_ms.checked_div(success_count as u128).unwrap_or(0);
+    let avg_loc = total_loc.checked_div(success_count).unwrap_or(0);
 
     println!("=== Validation Summary ===");
     println!("Total files tested: {}", total_files);

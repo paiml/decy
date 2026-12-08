@@ -36,7 +36,7 @@ oracle = ["decy-oracle"]
 citl = ["oracle", "decy-oracle/citl"]
 
 [dev-dependencies]
-provable-contracts = { version = "0.2.1", path = "../../../provable-contracts/crates/provable-contracts" }
+provable-contracts = "0.3.1"
 proptest.workspace = true
 assert_cmd.workspace = true
 predicates.workspace = true

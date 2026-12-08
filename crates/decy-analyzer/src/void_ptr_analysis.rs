@@ -203,15 +203,15 @@ impl VoidPtrAnalyzer {
                         BinaryOperator::LessThan
                         | BinaryOperator::GreaterThan
                         | BinaryOperator::LessEqual
-                        | BinaryOperator::GreaterEqual => {
-                            if !info.constraints.contains(&TypeConstraint::PartialOrd) {
-                                info.constraints.push(TypeConstraint::PartialOrd);
-                            }
+                        | BinaryOperator::GreaterEqual
+                            if !info.constraints.contains(&TypeConstraint::PartialOrd) =>
+                        {
+                            info.constraints.push(TypeConstraint::PartialOrd);
                         }
-                        BinaryOperator::Equal | BinaryOperator::NotEqual => {
-                            if !info.constraints.contains(&TypeConstraint::PartialEq) {
-                                info.constraints.push(TypeConstraint::PartialEq);
-                            }
+                        BinaryOperator::Equal | BinaryOperator::NotEqual
+                            if !info.constraints.contains(&TypeConstraint::PartialEq) =>
+                        {
+                            info.constraints.push(TypeConstraint::PartialEq);
                         }
                         _ => {}
                     }

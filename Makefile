@@ -3,7 +3,7 @@
 
 .PHONY: help install install-rust install-llvm install-tools check-llvm \
         build test test-fast test-all test-unit test-integration test-doc \
-        test-examples test-cli test-cli-verbose coverage mutation lint fmt check clean quality-gates \
+        test-examples test-cli test-cli-verbose coverage mutation lint fmt check clean quality-gates contracts \
         verify-install pre-commit-setup kaizen renacer-install renacer-capture renacer-validate
 
 # Default target
@@ -297,6 +297,10 @@ quality-gates: ## Run all quality gates (pre-commit checks)
 		export LLVM_CONFIG_PATH=/usr/bin/llvm-config-14; \
 		export LIBCLANG_PATH=/usr/lib/llvm-14/lib; \
 	fi && ./scripts/quality-gates.sh
+
+contracts: ## Validate provable contracts (pv lint + obligations)
+	@pv lint contracts
+	@pv obligations .
 
 ##@ Improvement Infrastructure (DECY-191 through DECY-197)
 

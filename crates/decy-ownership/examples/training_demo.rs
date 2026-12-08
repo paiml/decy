@@ -74,7 +74,7 @@ fn demo_dataset_stats(dataset: &decy_ownership::TrainingDataset) {
 
     println!("\nLabel distribution:");
     let mut labels: Vec<_> = stats.label_distribution.iter().collect();
-    labels.sort_by(|a, b| b.1.cmp(a.1));
+    labels.sort_by_key(|a| std::cmp::Reverse(*a.1));
     for (label, count) in labels {
         let pct = (*count as f64 / stats.total_samples as f64) * 100.0;
         println!("  {}: {} ({:.1}%)", label, count, pct);

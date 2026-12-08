@@ -399,17 +399,9 @@ fn trainer_train_rule_based_returns_working_classifier() {
 
 #[test]
 fn training_result_success_has_correct_fields() {
-    let train_metrics = EvaluationMetrics {
-        total_samples: 100,
-        correct: 85,
-        ..Default::default()
-    };
+    let train_metrics = EvaluationMetrics { total_samples: 100, correct: 85, ..Default::default() };
 
-    let val_metrics = EvaluationMetrics {
-        total_samples: 20,
-        correct: 16,
-        ..Default::default()
-    };
+    let val_metrics = EvaluationMetrics { total_samples: 20, correct: 16, ..Default::default() };
 
     let result = TrainingResult::success(train_metrics, val_metrics, 50, 2.5);
 
