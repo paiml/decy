@@ -87,6 +87,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libclang-dev python3-dev
 
       - name: Build release binary
+        env:
+          # ubuntu-latest now ships Python 3.14; pyo3 0.24.2 supports up to 3.13 and refuses to build.
+          # The stable-ABI fallback is what pyo3 itself names for this case.
+          PYO3_USE_ABI3_FORWARD_COMPATIBILITY: "1"
         run: cargo build --release --target ${{ matrix.target }}
 
       - name: Package (unix)
