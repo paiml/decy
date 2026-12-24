@@ -17,5 +17,7 @@ jobs:
     with:
       repo: ${{ github.event.repository.name }}
       run_benchmarks: true
+      # `gate` and `runner-smells` run on a seat this repository can use.
+      light_jobs_on_tier2_gate: true
     secrets: inherit
 
