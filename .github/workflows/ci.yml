@@ -18,7 +18,7 @@ jobs:
     uses: paiml/.github/.github/workflows/sovereign-ci.yml@main
     with:
       repo: ${{ github.event.repository.name }}
-      extra_pkgs: python3-dev libclang-dev
+      extra_pkgs: libclang-dev
       test_args: --workspace
       # `gate` and `runner-smells` run on a seat this repository can use.
       light_jobs_on_tier2_gate: true
