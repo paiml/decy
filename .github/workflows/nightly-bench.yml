@@ -17,5 +17,6 @@ jobs:
     with:
       repo: ${{ github.event.repository.name }}
       run_benchmarks: true
+      extra_pkgs: python3-dev libclang-dev
     secrets: inherit
 
