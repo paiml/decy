@@ -3,9 +3,21 @@
 name: PR Gate
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   authorize:
-    uses: paiml/.github/.github/workflows/pr-gate.yml@main
+    # A pull request from a fork never reaches this job.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      # The shared workflow asks for this: it comments on and closes a pull request it refuses.
+      pull-requests: write
+    uses: paiml/.github/.github/workflows/pr-gate.yml@8289382dfd2852714a7fa14868a7545c91cd98e6
