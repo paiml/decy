@@ -879,7 +879,7 @@ cargo mutants --workspace
 
 ### decy-debugger Crate
 
-Decy now includes deep integration with `spydecy-debugger` for introspective debugging of the transpilation pipeline.
+`decy-debugger` shows what each stage of the transpilation pipeline did.
 
 **Location**: `crates/decy-debugger/`
 
@@ -939,14 +939,6 @@ C Source → Parser → AST → HIR → Analyzer → Codegen → Rust
              ↓        ↓     ↓       ↓         ↓        ↓
           [Debug] [Debug] [Debug] [Debug]  [Debug] [Debug]
 ```
-
-**Spydecy Integration**:
-
-decy-debugger leverages `spydecy-debugger` (from the spydecy Python/C transpiler project) for:
-- Terminal color formatting
-- Tree visualization patterns
-- AST node formatting
-- Beautiful output formatting
 
 **Testing Debugger Features**:
 

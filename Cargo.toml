@@ -71,9 +71,6 @@ colored = "2.1"  # For terminal colors (debugger)
 tracing = "0.1"
 tracing-subscriber = "0.3"
 
-# Spydecy debugger integration
-spydecy-debugger = "0.3.1"
-
 [workspace.lints.rust]
 unsafe_code = "deny"
 unsafe_op_in_unsafe_fn = "warn"

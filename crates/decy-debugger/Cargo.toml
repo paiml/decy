@@ -9,7 +9,7 @@ homepage.workspace = true
 documentation.workspace = true
 keywords.workspace = true
 categories.workspace = true
-description = "Interactive debugger for Decy C-to-Rust transpiler with spydecy integration"
+description = "Interactive debugger for the Decy C-to-Rust transpiler"
 
 [dependencies]
 # Core decy dependencies
@@ -17,9 +17,6 @@ decy-parser = { version = "2.0.0", path = "../decy-parser" }
 decy-hir = { version = "2.0.0", path = "../decy-hir" }
 decy-ownership = { version = "2.0.0", path = "../decy-ownership" }
 decy-codegen = { version = "2.0.0", path = "../decy-codegen" }
-
-# Spydecy debugger integration
-spydecy-debugger.workspace = true
 
 # Error handling
 anyhow = "1.0"

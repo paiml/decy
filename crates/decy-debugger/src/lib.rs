@@ -1,7 +1,7 @@
 //! Decy Interactive Debugger
 //!
-//! Deep integration with spydecy-debugger to provide introspective debugging
-//! capabilities for the Decy C-to-Rust transpiler.
+//! Views of each pipeline stage: introspective debugging
+//! for the Decy C-to-Rust transpiler.
 //!
 //! # Features
 //!
@@ -62,8 +62,8 @@ use std::path::Path;
 
 /// Main debugger interface for Decy transpiler
 ///
-/// Provides introspective debugging capabilities by integrating with
-/// spydecy-debugger and adding C-specific visualizations.
+/// Provides introspective debugging capabilities
+/// with C-specific visualizations.
 #[derive(Debug, Default)]
 pub struct Debugger {
     /// Enable verbose output
