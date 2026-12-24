@@ -20,12 +20,14 @@ jobs:
       repo: ${{ github.event.repository.name }}
       extra_pkgs: python3-dev libclang-dev
       test_args: --workspace
+      # `gate` and `runner-smells` run on a seat this repository can use.
+      light_jobs_on_tier2_gate: true
     secrets: inherit
 
   # Top-level gate: the main ruleset requires a check named exactly "gate".
   # The reusable workflow only produces "ci / gate".
   gate:
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","gate-light"]') }}
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","tier2-gate"]') }}
     timeout-minutes: 21
     needs: [ci]
     if: always()
