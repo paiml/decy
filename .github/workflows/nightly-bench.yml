@@ -17,6 +17,9 @@ jobs:
     with:
       repo: ${{ github.event.repository.name }}
       run_benchmarks: true
+      # clang-sys needs libclang, which the CI image does not carry. ci.yml
+      # passes the same input; without it clippy, tests and coverage cannot build.
+      extra_pkgs: libclang-dev
       # `gate` and `runner-smells` run on a seat this repository can use.
       light_jobs_on_tier2_gate: true
     secrets: inherit
