@@ -17,7 +17,7 @@ dataset = ["alimentar", "arrow"]
 
 [dependencies]
 # PAIML stack - CITL integration (optional, enabled with citl feature)
-entrenar = { version = "0.2.2", features = ["citl"], optional = true }
+entrenar = { package = "aprender-train", version = "0.72.2", features = ["citl"], optional = true }
 # Alimentar for dataset export to Parquet (optional, enabled with dataset feature)
 alimentar = { version = "0.2.2", optional = true }
 # Arrow for building record batches (optional, enabled with dataset feature)
